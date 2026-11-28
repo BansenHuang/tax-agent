@@ -1,14 +1,31 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import sentry_sdk
 from fastapi import FastAPI
 from fastapi.routing import APIRoute
+from langgraph.checkpoint.postgres import PostgresSaver
+from langgraph.store.postgres import PostgresStore
 from starlette.middleware.cors import CORSMiddleware
 
 from app.api.main import api_router
 from app.core.config import settings
 
 FRONTEND_DIR = Path(__file__).parent / "frontend"
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """在接收请求前初始化 Agent 检查点，避免索引创建等待请求事务。"""
+    url = str(settings.DATABASE_URL).replace(
+        "postgresql+psycopg://", "postgresql://", 1
+    )
+    with PostgresSaver.from_conn_string(url) as saver:
+        saver.setup()
+    with PostgresStore.from_conn_string(url) as store:
+        store.setup()
+    yield
 
 
 def custom_generate_unique_id(route: APIRoute) -> str:
@@ -22,6 +39,7 @@ app = FastAPI(
     title=settings.PROJECT_NAME,
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     generate_unique_id_function=custom_generate_unique_id,
+    lifespan=lifespan,
 )
 
 app.add_middleware(

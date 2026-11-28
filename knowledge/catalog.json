@@ -1,0 +1,83 @@
+[
+  {
+    "kind": "law",
+    "title": "中华人民共和国企业所得税法（2018年修正）",
+    "jurisdiction": "中国内地",
+    "url": "https://12366.chinatax.gov.cn/bzds/058/058-5-1.html",
+    "filename": "enterprise_income_tax_law.html",
+    "effective_from": "2018-12-29"
+  },
+  {
+    "kind": "law",
+    "title": "国家税务总局公告2015年第7号：非居民企业间接转让财产",
+    "jurisdiction": "中国内地",
+    "url": "https://www.chinatax.gov.cn/chinatax/n810341/n810765/n1465977/201502/c1676726/content.html",
+    "filename": "indirect_transfer_2015.html",
+    "effective_from": "2015-02-03"
+  },
+  {
+    "kind": "law",
+    "title": "中华人民共和国企业所得税法实施条例",
+    "jurisdiction": "中国内地",
+    "url": "https://www.chinatax.gov.cn/n810341/n810765/n812176/n812748/c1193046/content.html",
+    "filename": "enterprise_income_tax_regulation.html"
+  },
+  {
+    "kind": "law",
+    "title": "内地和香港关于对所得避免双重征税和防止偷漏税的安排",
+    "jurisdiction": "中国内地／香港",
+    "url": "https://www.chinatax.gov.cn/n810341/n810765/n812183/n812821/c1195512/content.html",
+    "filename": "mainland_hong_kong_arrangement.html"
+  },
+  {
+    "kind": "law",
+    "title": "内地和香港税收安排第五议定书生效公告",
+    "jurisdiction": "中国内地／香港",
+    "url": "https://www.chinatax.gov.cn/chinatax/n810341/n810765/n4182981/201912/c5146309/content.html",
+    "filename": "mainland_hong_kong_fifth_protocol.html",
+    "effective_from": "2020-01-01"
+  },
+  {
+    "kind": "law",
+    "title": "内地和香港税收安排第二议定书",
+    "jurisdiction": "中国内地／香港",
+    "url": "https://www.chinatax.gov.cn/chinatax/n810341/n810770/c1153751/5131982/files/11537512.pdf",
+    "filename": "mainland_hong_kong_second_protocol.pdf",
+    "effective_from": "2008-06-11"
+  },
+  {
+    "kind": "law",
+    "title": "内地和香港税收安排第四议定书",
+    "jurisdiction": "中国内地／香港",
+    "url": "https://guangdong.chinatax.gov.cn/gdsw/stsw_zsfwpt_zczy_ssty_yz/2023-03/23/4e74bfc23a8d400f836cbe01993f7563/files/164b8c96f498448fafcad6993b2ead90.pdf",
+    "filename": "mainland_hong_kong_fourth_protocol.pdf",
+    "effective_from": "2015-12-29"
+  },
+  {
+    "kind": "law",
+    "title": "内地和香港税收安排第五议定书",
+    "jurisdiction": "中国内地／香港",
+    "url": "https://www.chinatax.gov.cn/chinatax/n810341/n810770/c1153751/5131982/files/%E9%A6%99%E6%B8%AF%E7%AC%AC%E4%BA%94%E8%AE%AE%E5%AE%9A%E4%B9%A6.pdf",
+    "filename": "mainland_hong_kong_fifth_protocol.pdf",
+    "effective_from": "2020-01-01"
+  },
+  {
+    "kind": "law",
+    "title": "国家税务总局令第42号：废止2015年第7号公告第十三条",
+    "jurisdiction": "中国内地",
+    "url": "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2018-01/05/content_6382de5718c74e26ba22531ad85a3d93.shtml",
+    "filename": "repeal_2017_order_42.html",
+    "effective_from": "2017-12-29"
+  },
+  {
+    "kind": "case",
+    "title": "儿童投资主基金诉杭州市西湖区国家税务局（2016）最高法行申1867号",
+    "jurisdiction": "中国内地",
+    "archive": "knowledge/跨境关联交易与转让定价判例.zip",
+    "member": "跨境关联交易与转让定价判例/01-中国大陆/中国-儿童投资主基金案最高法行申1867号裁定书全文.pdf",
+    "source_url": "https://www.shui5.cn/article/47/111528.html"
+  },
+  {
+    "archive_all": "knowledge/跨境关联交易与转让定价判例.zip"
+  }
+]

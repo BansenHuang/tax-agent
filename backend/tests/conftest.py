@@ -16,6 +16,7 @@ from tests.utils.utils import get_superuser_token_headers
 def db() -> Generator[Session]:
     with Session(engine) as session:
         init_db(session)
+        session.commit()
         yield session
         statement = delete(Item)
         session.execute(statement)

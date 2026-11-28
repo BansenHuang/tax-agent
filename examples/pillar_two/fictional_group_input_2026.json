@@ -1,0 +1,18 @@
+{
+  "fiscal_year": 2026,
+  "consolidated_revenues": [
+    { "year": 2022, "amount": 700 },
+    { "year": 2023, "amount": 800 },
+    { "year": 2024, "amount": 820 },
+    { "year": 2025, "amount": 900 }
+  ],
+  "entities": [
+    { "name": "星河控股", "jurisdiction": "A 国", "financial_accounting_net_income": 160, "net_taxes_expense": 40, "current_tax_expense": 40, "other_income_adjustments": 0, "other_covered_tax_adjustments": 0, "eligible_payroll": 80, "eligible_tangible_assets": 200 },
+    { "name": "星河制造", "jurisdiction": "B 国", "financial_accounting_net_income": 92, "net_taxes_expense": 8, "current_tax_expense": 8, "other_income_adjustments": 0, "other_covered_tax_adjustments": 0, "eligible_payroll": 100, "eligible_tangible_assets": 100 },
+    { "name": "星河服务", "jurisdiction": "B 国", "financial_accounting_net_income": 43, "net_taxes_expense": 7, "current_tax_expense": 7, "other_income_adjustments": 0, "other_covered_tax_adjustments": 0, "eligible_payroll": 50, "eligible_tangible_assets": 80 }
+  ],
+  "jurisdictions": [
+    { "name": "A 国", "additional_current_topup_tax": 0, "domestic_topup_tax": 0 },
+    { "name": "B 国", "additional_current_topup_tax": 0, "domestic_topup_tax": 0 }
+  ]
+}

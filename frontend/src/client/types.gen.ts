@@ -5,6 +5,74 @@ export type ClientOptions = {
 };
 
 /**
+ * AnalysisPublic
+ */
+export type AnalysisPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Workspace Id
+     */
+    workspace_id: string;
+    /**
+     * Kind
+     */
+    kind: string;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Content
+     */
+    content: {
+        [key: string]: unknown;
+    };
+    /**
+     * Source Input Ids
+     */
+    source_input_ids: Array<string>;
+    /**
+     * Dependencies
+     */
+    dependencies: {
+        [key: string]: unknown;
+    };
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    /**
+     * Confirmed At
+     */
+    confirmed_at: string | null;
+};
+
+/**
+ * AnalysisReviewUpdate
+ */
+export type AnalysisReviewUpdate = {
+    /**
+     * Summary
+     */
+    summary: string;
+    /**
+     * Missing
+     */
+    missing?: Array<string>;
+    /**
+     * Review Notes
+     */
+    review_notes: string;
+};
+
+/**
  * Body_login-login_access_token
  */
 export type Body_login_login_access_token = {
@@ -32,6 +100,317 @@ export type Body_login_login_access_token = {
      * Client Secret
      */
     client_secret?: string | null;
+};
+
+/**
+ * Body_workspace-inputs-create_file_input
+ */
+export type Body_workspace_inputs_create_file_input = {
+    /**
+     * File
+     */
+    file: Blob | File;
+};
+
+/**
+ * CalculatorDraft
+ */
+export type CalculatorDraft_Input = {
+    /**
+     * Fiscal Year
+     */
+    fiscal_year?: number | null;
+    /**
+     * Consolidated Revenues
+     */
+    consolidated_revenues?: Array<PillarTwoRevenue_Input>;
+    /**
+     * Entities
+     */
+    entities?: Array<PillarTwoEntity_Input>;
+    /**
+     * Jurisdictions
+     */
+    jurisdictions?: Array<PillarTwoJurisdictionInput_Input>;
+    /**
+     * Sources
+     */
+    sources?: Array<SourceRef>;
+};
+
+/**
+ * CalculatorDraft
+ */
+export type CalculatorDraft_Output = {
+    /**
+     * Fiscal Year
+     */
+    fiscal_year?: number | null;
+    /**
+     * Consolidated Revenues
+     */
+    consolidated_revenues?: Array<PillarTwoRevenue_Output>;
+    /**
+     * Entities
+     */
+    entities?: Array<PillarTwoEntity_Output>;
+    /**
+     * Jurisdictions
+     */
+    jurisdictions?: Array<PillarTwoJurisdictionInput_Output>;
+    /**
+     * Sources
+     */
+    sources?: Array<SourceRef>;
+};
+
+/**
+ * ChatActionPublic
+ */
+export type ChatActionPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Kind
+     */
+    kind: string;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Preview
+     */
+    preview: {
+        [key: string]: unknown;
+    };
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * ChatMessagePublic
+ */
+export type ChatMessagePublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Role
+     */
+    role: string;
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * ChatRequest
+ */
+export type ChatRequest = {
+    /**
+     * Content
+     */
+    content: string;
+};
+
+/**
+ * ChatResponse
+ */
+export type ChatResponse = {
+    message: ChatMessagePublic;
+    action?: ChatActionPublic | null;
+};
+
+/**
+ * FactConflictPublic
+ */
+export type FactConflictPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Candidate
+     */
+    candidate: {
+        [key: string]: unknown;
+    };
+    /**
+     * Possible Fact Keys
+     */
+    possible_fact_keys: Array<string>;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Resolved Id
+     */
+    resolved_id: string | null;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * FactHistoryPublic
+ */
+export type FactHistoryPublic = {
+    /**
+     * Fact Key
+     */
+    fact_key: string;
+    /**
+     * Current
+     */
+    current?: unknown;
+    /**
+     * Versions
+     */
+    versions: Array<{
+        [key: string]: unknown;
+    }>;
+};
+
+/**
+ * GenerateAnalysisRequest
+ */
+export type GenerateAnalysisRequest = {
+    /**
+     * Knowledge Document Ids
+     */
+    knowledge_document_ids?: Array<string>;
+    /**
+     * Workspace Input Ids
+     */
+    workspace_input_ids?: Array<string>;
+    /**
+     * Subject
+     */
+    subject?: string;
+};
+
+/**
+ * GroupPortraitContent
+ */
+export type GroupPortraitContent = {
+    /**
+     * Entities
+     */
+    entities?: Array<PortraitEntity>;
+    /**
+     * Ownership
+     */
+    ownership?: Array<PortraitRelation>;
+    /**
+     * Business Flows
+     */
+    business_flows?: Array<PortraitRelation>;
+    /**
+     * Money Flows
+     */
+    money_flows?: Array<PortraitRelation>;
+    /**
+     * Transactions
+     */
+    transactions?: Array<PortraitTransaction>;
+    /**
+     * Missing
+     */
+    missing?: Array<string>;
+    calculator_draft?: CalculatorDraft_Output;
+    /**
+     * Review Notes
+     */
+    review_notes?: string | null;
+    /**
+     * Review Sources
+     */
+    review_sources?: {
+        [key: string]: SourceRef;
+    };
+};
+
+/**
+ * GroupPortraitPublic
+ */
+export type GroupPortraitPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Workspace Id
+     */
+    workspace_id: string;
+    /**
+     * Status
+     */
+    status: string;
+    content: GroupPortraitContent;
+    /**
+     * Source Input Ids
+     */
+    source_input_ids: Array<string>;
+    /**
+     * Calculator Ready
+     */
+    calculator_ready: boolean;
+    /**
+     * Calculator Missing
+     */
+    calculator_missing: Array<string>;
+    /**
+     * Fact Diff
+     */
+    fact_diff?: Array<{
+        [key: string]: unknown;
+    }>;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    /**
+     * Confirmed At
+     */
+    confirmed_at: string | null;
+};
+
+/**
+ * GroupPortraitReviewUpdate
+ */
+export type GroupPortraitReviewUpdate = {
+    /**
+     * Tax Residences
+     */
+    tax_residences: {
+        [key: string]: string | null;
+    };
+    calculator_draft: CalculatorDraft_Input;
+    /**
+     * Missing
+     */
+    missing: Array<string>;
+    /**
+     * Review Notes
+     */
+    review_notes: string;
 };
 
 /**
@@ -113,6 +492,48 @@ export type ItemsPublic = {
 };
 
 /**
+ * KnowledgeDocumentPublic
+ */
+export type KnowledgeDocumentPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Kind
+     */
+    kind: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Jurisdiction
+     */
+    jurisdiction: string;
+    /**
+     * Source Url
+     */
+    source_url: string | null;
+    /**
+     * Effective From
+     */
+    effective_from: string | null;
+    /**
+     * Effective To
+     */
+    effective_to: string | null;
+    /**
+     * Sha256
+     */
+    sha256: string;
+    /**
+     * Page Count
+     */
+    page_count: number;
+};
+
+/**
  * Message
  */
 export type Message = {
@@ -137,6 +558,362 @@ export type NewPassword = {
 };
 
 /**
+ * PillarTwoCalculationInput
+ */
+export type PillarTwoCalculationInput = {
+    /**
+     * Fiscal Year
+     */
+    fiscal_year: number;
+    /**
+     * Consolidated Revenues
+     */
+    consolidated_revenues: Array<PillarTwoRevenue_Input>;
+    /**
+     * Entities
+     */
+    entities: Array<PillarTwoEntity_Input>;
+    /**
+     * Jurisdictions
+     */
+    jurisdictions: Array<PillarTwoJurisdictionInput_Input>;
+};
+
+/**
+ * PillarTwoCalculationResult
+ */
+export type PillarTwoCalculationResult = {
+    /**
+     * Fiscal Year
+     */
+    fiscal_year: number;
+    /**
+     * Unit
+     */
+    unit?: string;
+    /**
+     * In Scope
+     */
+    in_scope: boolean | null;
+    /**
+     * Scope Missing
+     */
+    scope_missing: Array<string>;
+    /**
+     * Jurisdictions
+     */
+    jurisdictions: Array<PillarTwoJurisdictionResult>;
+    /**
+     * Limitation
+     */
+    limitation?: string;
+};
+
+/**
+ * PillarTwoEntity
+ */
+export type PillarTwoEntity_Input = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Jurisdiction
+     */
+    jurisdiction: string;
+    /**
+     * Financial Accounting Net Income
+     */
+    financial_accounting_net_income?: number | string | null;
+    /**
+     * Net Taxes Expense
+     */
+    net_taxes_expense?: number | string | null;
+    /**
+     * Current Tax Expense
+     */
+    current_tax_expense?: number | string | null;
+    /**
+     * Other Income Adjustments
+     */
+    other_income_adjustments?: number | string | null;
+    /**
+     * Other Covered Tax Adjustments
+     */
+    other_covered_tax_adjustments?: number | string | null;
+    /**
+     * Eligible Payroll
+     */
+    eligible_payroll?: number | string | null;
+    /**
+     * Eligible Tangible Assets
+     */
+    eligible_tangible_assets?: number | string | null;
+};
+
+/**
+ * PillarTwoEntity
+ */
+export type PillarTwoEntity_Output = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Jurisdiction
+     */
+    jurisdiction: string;
+    /**
+     * Financial Accounting Net Income
+     */
+    financial_accounting_net_income?: string | null;
+    /**
+     * Net Taxes Expense
+     */
+    net_taxes_expense?: string | null;
+    /**
+     * Current Tax Expense
+     */
+    current_tax_expense?: string | null;
+    /**
+     * Other Income Adjustments
+     */
+    other_income_adjustments?: string | null;
+    /**
+     * Other Covered Tax Adjustments
+     */
+    other_covered_tax_adjustments?: string | null;
+    /**
+     * Eligible Payroll
+     */
+    eligible_payroll?: string | null;
+    /**
+     * Eligible Tangible Assets
+     */
+    eligible_tangible_assets?: string | null;
+};
+
+/**
+ * PillarTwoJurisdictionInput
+ */
+export type PillarTwoJurisdictionInput_Input = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Additional Current Topup Tax
+     */
+    additional_current_topup_tax?: number | string | null;
+    /**
+     * Domestic Topup Tax
+     */
+    domestic_topup_tax?: number | string | null;
+};
+
+/**
+ * PillarTwoJurisdictionInput
+ */
+export type PillarTwoJurisdictionInput_Output = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Additional Current Topup Tax
+     */
+    additional_current_topup_tax?: string | null;
+    /**
+     * Domestic Topup Tax
+     */
+    domestic_topup_tax?: string | null;
+};
+
+/**
+ * PillarTwoJurisdictionResult
+ */
+export type PillarTwoJurisdictionResult = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Missing
+     */
+    missing: Array<string>;
+    /**
+     * Globe Income
+     */
+    globe_income?: string | null;
+    /**
+     * Adjusted Covered Taxes
+     */
+    adjusted_covered_taxes?: string | null;
+    /**
+     * Effective Tax Rate
+     */
+    effective_tax_rate?: string | null;
+    /**
+     * Substance Based Income Exclusion
+     */
+    substance_based_income_exclusion?: string | null;
+    /**
+     * Topup Tax
+     */
+    topup_tax?: string | null;
+};
+
+/**
+ * PillarTwoRevenue
+ */
+export type PillarTwoRevenue_Input = {
+    /**
+     * Year
+     */
+    year: number;
+    /**
+     * Amount
+     */
+    amount: number | string;
+};
+
+/**
+ * PillarTwoRevenue
+ */
+export type PillarTwoRevenue_Output = {
+    /**
+     * Year
+     */
+    year: number;
+    /**
+     * Amount
+     */
+    amount: string;
+};
+
+/**
+ * PortraitEntity
+ */
+export type PortraitEntity = {
+    /**
+     * Key
+     */
+    key: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Country
+     */
+    country?: string | null;
+    /**
+     * Region
+     */
+    region?: string | null;
+    /**
+     * Tax Residence
+     */
+    tax_residence?: string | null;
+    /**
+     * Functions
+     */
+    functions?: Array<string>;
+    /**
+     * Sources
+     */
+    sources?: Array<SourceRef>;
+};
+
+/**
+ * PortraitRelation
+ */
+export type PortraitRelation = {
+    /**
+     * Id
+     */
+    id?: string | null;
+    /**
+     * Source
+     */
+    source: string;
+    /**
+     * Target
+     */
+    target: string;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Percentage
+     */
+    percentage?: number | null;
+    /**
+     * Amount
+     */
+    amount?: string | null;
+    /**
+     * Currency
+     */
+    currency?: string | null;
+    /**
+     * Sources
+     */
+    sources?: Array<SourceRef>;
+};
+
+/**
+ * PortraitTransaction
+ */
+export type PortraitTransaction = {
+    /**
+     * Id
+     */
+    id?: string | null;
+    /**
+     * Source
+     */
+    source: string;
+    /**
+     * Target
+     */
+    target: string;
+    /**
+     * Type
+     */
+    type: string;
+    /**
+     * Period
+     */
+    period?: string | null;
+    /**
+     * Amount
+     */
+    amount?: string | null;
+    /**
+     * Currency
+     */
+    currency?: string | null;
+    /**
+     * Interest Rate
+     */
+    interest_rate?: number | null;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Sources
+     */
+    sources?: Array<SourceRef>;
+};
+
+/**
  * PrivateUserCreate
  */
 export type PrivateUserCreate = {
@@ -156,6 +933,76 @@ export type PrivateUserCreate = {
      * Is Verified
      */
     is_verified?: boolean;
+};
+
+/**
+ * ResolveFactConflict
+ */
+export type ResolveFactConflict = {
+    /**
+     * Selected Id
+     */
+    selected_id?: string | null;
+    /**
+     * Create New
+     */
+    create_new?: boolean;
+};
+
+/**
+ * ScenarioRequest
+ */
+export type ScenarioRequest = {
+    /**
+     * Calculation Id
+     */
+    calculation_id: string;
+    /**
+     * Field
+     */
+    field: 'taxable_base' | 'rate' | 'current_tax_expense' | 'eligible_payroll' | 'eligible_tangible_assets';
+    /**
+     * Value
+     */
+    value: number | string;
+    /**
+     * Entity Name
+     */
+    entity_name?: string | null;
+    /**
+     * Jurisdiction
+     */
+    jurisdiction?: string | null;
+    /**
+     * Reason
+     */
+    reason: string;
+};
+
+/**
+ * SourceRef
+ */
+export type SourceRef = {
+    /**
+     * Input Id
+     */
+    input_id?: string | null;
+    /**
+     * Source Type
+     */
+    source_type?: string | null;
+    /**
+     * Source Id
+     */
+    source_id?: string | null;
+    /**
+     * Page
+     */
+    page?: number | null;
+    /**
+     * Quote
+     */
+    quote: string;
 };
 
 /**
@@ -340,6 +1187,148 @@ export type ValidationError = {
     ctx?: {
         [key: string]: unknown;
     };
+};
+
+/**
+ * WorkspaceCreate
+ */
+export type WorkspaceCreate = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description?: string | null;
+};
+
+/**
+ * WorkspaceInputPublic
+ */
+export type WorkspaceInputPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Workspace Id
+     */
+    workspace_id: string;
+    /**
+     * Kind
+     */
+    kind: string;
+    /**
+     * Content
+     */
+    content: string | null;
+    /**
+     * Filename
+     */
+    filename: string | null;
+    /**
+     * Content Type
+     */
+    content_type: string | null;
+    /**
+     * Size Bytes
+     */
+    size_bytes: number | null;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Active
+     */
+    active: boolean;
+    /**
+     * Archived At
+     */
+    archived_at: string | null;
+};
+
+/**
+ * WorkspaceInputsPublic
+ */
+export type WorkspaceInputsPublic = {
+    /**
+     * Data
+     */
+    data: Array<WorkspaceInputPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * WorkspacePublic
+ */
+export type WorkspacePublic = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * WorkspaceTextCreate
+ */
+export type WorkspaceTextCreate = {
+    /**
+     * Content
+     */
+    content: string;
+};
+
+/**
+ * WorkspaceUpdate
+ */
+export type WorkspaceUpdate = {
+    /**
+     * Name
+     */
+    name?: string | null;
+    /**
+     * Description
+     */
+    description?: string | null;
+};
+
+/**
+ * WorkspacesPublic
+ */
+export type WorkspacesPublic = {
+    /**
+     * Data
+     */
+    data: Array<WorkspacePublic>;
+    /**
+     * Count
+     */
+    count: number;
 };
 
 export type loginLoginAccessTokenData = {
@@ -920,6 +1909,1001 @@ export type itemsUpdateItemResponses = {
 };
 
 export type itemsUpdateItemResponse = itemsUpdateItemResponses[keyof itemsUpdateItemResponses];
+
+export type workspacesReadWorkspacesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/workspaces/';
+};
+
+export type workspacesReadWorkspacesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspacesReadWorkspacesError = workspacesReadWorkspacesErrors[keyof workspacesReadWorkspacesErrors];
+
+export type workspacesReadWorkspacesResponses = {
+    /**
+     * Successful Response
+     */
+    200: WorkspacesPublic;
+};
+
+export type workspacesReadWorkspacesResponse = workspacesReadWorkspacesResponses[keyof workspacesReadWorkspacesResponses];
+
+export type workspacesCreateWorkspaceData = {
+    body: WorkspaceCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/workspaces/';
+};
+
+export type workspacesCreateWorkspaceErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspacesCreateWorkspaceError = workspacesCreateWorkspaceErrors[keyof workspacesCreateWorkspaceErrors];
+
+export type workspacesCreateWorkspaceResponses = {
+    /**
+     * Successful Response
+     */
+    201: WorkspacePublic;
+};
+
+export type workspacesCreateWorkspaceResponse = workspacesCreateWorkspaceResponses[keyof workspacesCreateWorkspaceResponses];
+
+export type workspacesDeleteWorkspaceData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}';
+};
+
+export type workspacesDeleteWorkspaceErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspacesDeleteWorkspaceError = workspacesDeleteWorkspaceErrors[keyof workspacesDeleteWorkspaceErrors];
+
+export type workspacesDeleteWorkspaceResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type workspacesDeleteWorkspaceResponse = workspacesDeleteWorkspaceResponses[keyof workspacesDeleteWorkspaceResponses];
+
+export type workspacesReadWorkspaceData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}';
+};
+
+export type workspacesReadWorkspaceErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspacesReadWorkspaceError = workspacesReadWorkspaceErrors[keyof workspacesReadWorkspaceErrors];
+
+export type workspacesReadWorkspaceResponses = {
+    /**
+     * Successful Response
+     */
+    200: WorkspacePublic;
+};
+
+export type workspacesReadWorkspaceResponse = workspacesReadWorkspaceResponses[keyof workspacesReadWorkspaceResponses];
+
+export type workspacesUpdateWorkspaceData = {
+    body: WorkspaceUpdate;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}';
+};
+
+export type workspacesUpdateWorkspaceErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspacesUpdateWorkspaceError = workspacesUpdateWorkspaceErrors[keyof workspacesUpdateWorkspaceErrors];
+
+export type workspacesUpdateWorkspaceResponses = {
+    /**
+     * Successful Response
+     */
+    200: WorkspacePublic;
+};
+
+export type workspacesUpdateWorkspaceResponse = workspacesUpdateWorkspaceResponses[keyof workspacesUpdateWorkspaceResponses];
+
+export type workspaceInputsReadInputsData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: {
+        /**
+         * Include Archived
+         */
+        include_archived?: boolean;
+    };
+    url: '/api/v1/workspaces/{workspace_id}/inputs/';
+};
+
+export type workspaceInputsReadInputsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceInputsReadInputsError = workspaceInputsReadInputsErrors[keyof workspaceInputsReadInputsErrors];
+
+export type workspaceInputsReadInputsResponses = {
+    /**
+     * Successful Response
+     */
+    200: WorkspaceInputsPublic;
+};
+
+export type workspaceInputsReadInputsResponse = workspaceInputsReadInputsResponses[keyof workspaceInputsReadInputsResponses];
+
+export type workspaceInputsCreateTextInputData = {
+    body: WorkspaceTextCreate;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/inputs/text';
+};
+
+export type workspaceInputsCreateTextInputErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceInputsCreateTextInputError = workspaceInputsCreateTextInputErrors[keyof workspaceInputsCreateTextInputErrors];
+
+export type workspaceInputsCreateTextInputResponses = {
+    /**
+     * Successful Response
+     */
+    201: WorkspaceInputPublic;
+};
+
+export type workspaceInputsCreateTextInputResponse = workspaceInputsCreateTextInputResponses[keyof workspaceInputsCreateTextInputResponses];
+
+export type workspaceInputsArchiveInputData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Input Id
+         */
+        input_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/inputs/{input_id}';
+};
+
+export type workspaceInputsArchiveInputErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceInputsArchiveInputError = workspaceInputsArchiveInputErrors[keyof workspaceInputsArchiveInputErrors];
+
+export type workspaceInputsArchiveInputResponses = {
+    /**
+     * Successful Response
+     */
+    200: WorkspaceInputPublic;
+};
+
+export type workspaceInputsArchiveInputResponse = workspaceInputsArchiveInputResponses[keyof workspaceInputsArchiveInputResponses];
+
+export type workspaceInputsCreateFileInputData = {
+    body: Body_workspace_inputs_create_file_input;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/inputs/files';
+};
+
+export type workspaceInputsCreateFileInputErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceInputsCreateFileInputError = workspaceInputsCreateFileInputErrors[keyof workspaceInputsCreateFileInputErrors];
+
+export type workspaceInputsCreateFileInputResponses = {
+    /**
+     * Successful Response
+     */
+    201: WorkspaceInputPublic;
+};
+
+export type workspaceInputsCreateFileInputResponse = workspaceInputsCreateFileInputResponses[keyof workspaceInputsCreateFileInputResponses];
+
+export type workspaceInputsDownloadFileInputData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Input Id
+         */
+        input_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/inputs/{input_id}/download';
+};
+
+export type workspaceInputsDownloadFileInputErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceInputsDownloadFileInputError = workspaceInputsDownloadFileInputErrors[keyof workspaceInputsDownloadFileInputErrors];
+
+export type workspaceInputsDownloadFileInputResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
+
+export type workspaceChatListChatMessagesData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/chat/messages';
+};
+
+export type workspaceChatListChatMessagesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceChatListChatMessagesError = workspaceChatListChatMessagesErrors[keyof workspaceChatListChatMessagesErrors];
+
+export type workspaceChatListChatMessagesResponses = {
+    /**
+     * Response Workspace-Chat-List Chat Messages
+     *
+     * Successful Response
+     */
+    200: Array<ChatMessagePublic>;
+};
+
+export type workspaceChatListChatMessagesResponse = workspaceChatListChatMessagesResponses[keyof workspaceChatListChatMessagesResponses];
+
+export type workspaceChatCreateChatMessageData = {
+    body: ChatRequest;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/chat/messages';
+};
+
+export type workspaceChatCreateChatMessageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceChatCreateChatMessageError = workspaceChatCreateChatMessageErrors[keyof workspaceChatCreateChatMessageErrors];
+
+export type workspaceChatCreateChatMessageResponses = {
+    /**
+     * Successful Response
+     */
+    200: ChatResponse;
+};
+
+export type workspaceChatCreateChatMessageResponse = workspaceChatCreateChatMessageResponses[keyof workspaceChatCreateChatMessageResponses];
+
+export type workspaceChatListChatActionsData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/chat/actions';
+};
+
+export type workspaceChatListChatActionsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceChatListChatActionsError = workspaceChatListChatActionsErrors[keyof workspaceChatListChatActionsErrors];
+
+export type workspaceChatListChatActionsResponses = {
+    /**
+     * Response Workspace-Chat-List Chat Actions
+     *
+     * Successful Response
+     */
+    200: Array<ChatActionPublic>;
+};
+
+export type workspaceChatListChatActionsResponse = workspaceChatListChatActionsResponses[keyof workspaceChatListChatActionsResponses];
+
+export type workspaceChatConfirmChatActionData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Action Id
+         */
+        action_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/chat/actions/{action_id}/confirm';
+};
+
+export type workspaceChatConfirmChatActionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceChatConfirmChatActionError = workspaceChatConfirmChatActionErrors[keyof workspaceChatConfirmChatActionErrors];
+
+export type workspaceChatConfirmChatActionResponses = {
+    /**
+     * Successful Response
+     */
+    200: ChatResponse;
+};
+
+export type workspaceChatConfirmChatActionResponse = workspaceChatConfirmChatActionResponses[keyof workspaceChatConfirmChatActionResponses];
+
+export type workspaceChatDismissChatActionData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Action Id
+         */
+        action_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/chat/actions/{action_id}/dismiss';
+};
+
+export type workspaceChatDismissChatActionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceChatDismissChatActionError = workspaceChatDismissChatActionErrors[keyof workspaceChatDismissChatActionErrors];
+
+export type workspaceChatDismissChatActionResponses = {
+    /**
+     * Successful Response
+     */
+    200: ChatResponse;
+};
+
+export type workspaceChatDismissChatActionResponse = workspaceChatDismissChatActionResponses[keyof workspaceChatDismissChatActionResponses];
+
+export type workspaceChatReadFactHistoryData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Fact Key
+         */
+        fact_key: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/facts/{fact_key}/history';
+};
+
+export type workspaceChatReadFactHistoryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceChatReadFactHistoryError = workspaceChatReadFactHistoryErrors[keyof workspaceChatReadFactHistoryErrors];
+
+export type workspaceChatReadFactHistoryResponses = {
+    /**
+     * Successful Response
+     */
+    200: FactHistoryPublic;
+};
+
+export type workspaceChatReadFactHistoryResponse = workspaceChatReadFactHistoryResponses[keyof workspaceChatReadFactHistoryResponses];
+
+export type workspaceChatListFactConflictsData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/fact-conflicts';
+};
+
+export type workspaceChatListFactConflictsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceChatListFactConflictsError = workspaceChatListFactConflictsErrors[keyof workspaceChatListFactConflictsErrors];
+
+export type workspaceChatListFactConflictsResponses = {
+    /**
+     * Response Workspace-Chat-List Fact Conflicts
+     *
+     * Successful Response
+     */
+    200: Array<FactConflictPublic>;
+};
+
+export type workspaceChatListFactConflictsResponse = workspaceChatListFactConflictsResponses[keyof workspaceChatListFactConflictsResponses];
+
+export type workspaceChatResolveFactConflictData = {
+    body: ResolveFactConflict;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Conflict Id
+         */
+        conflict_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/fact-conflicts/{conflict_id}/resolve';
+};
+
+export type workspaceChatResolveFactConflictErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type workspaceChatResolveFactConflictError = workspaceChatResolveFactConflictErrors[keyof workspaceChatResolveFactConflictErrors];
+
+export type workspaceChatResolveFactConflictResponses = {
+    /**
+     * Successful Response
+     */
+    200: FactConflictPublic;
+};
+
+export type workspaceChatResolveFactConflictResponse = workspaceChatResolveFactConflictResponses[keyof workspaceChatResolveFactConflictResponses];
+
+export type groupPortraitReadGroupPortraitData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/group-portrait';
+};
+
+export type groupPortraitReadGroupPortraitErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type groupPortraitReadGroupPortraitError = groupPortraitReadGroupPortraitErrors[keyof groupPortraitReadGroupPortraitErrors];
+
+export type groupPortraitReadGroupPortraitResponses = {
+    /**
+     * Successful Response
+     */
+    200: GroupPortraitPublic;
+};
+
+export type groupPortraitReadGroupPortraitResponse = groupPortraitReadGroupPortraitResponses[keyof groupPortraitReadGroupPortraitResponses];
+
+export type groupPortraitGenerateGroupPortraitData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: {
+        /**
+         * Reextract
+         */
+        reextract?: boolean;
+    };
+    url: '/api/v1/workspaces/{workspace_id}/group-portrait/generate';
+};
+
+export type groupPortraitGenerateGroupPortraitErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type groupPortraitGenerateGroupPortraitError = groupPortraitGenerateGroupPortraitErrors[keyof groupPortraitGenerateGroupPortraitErrors];
+
+export type groupPortraitGenerateGroupPortraitResponses = {
+    /**
+     * Successful Response
+     */
+    200: GroupPortraitPublic;
+};
+
+export type groupPortraitGenerateGroupPortraitResponse = groupPortraitGenerateGroupPortraitResponses[keyof groupPortraitGenerateGroupPortraitResponses];
+
+export type groupPortraitConfirmGroupPortraitData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/group-portrait/confirm';
+};
+
+export type groupPortraitConfirmGroupPortraitErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type groupPortraitConfirmGroupPortraitError = groupPortraitConfirmGroupPortraitErrors[keyof groupPortraitConfirmGroupPortraitErrors];
+
+export type groupPortraitConfirmGroupPortraitResponses = {
+    /**
+     * Successful Response
+     */
+    200: GroupPortraitPublic;
+};
+
+export type groupPortraitConfirmGroupPortraitResponse = groupPortraitConfirmGroupPortraitResponses[keyof groupPortraitConfirmGroupPortraitResponses];
+
+export type groupPortraitReviewGroupPortraitData = {
+    body: GroupPortraitReviewUpdate;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/group-portrait/review';
+};
+
+export type groupPortraitReviewGroupPortraitErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type groupPortraitReviewGroupPortraitError = groupPortraitReviewGroupPortraitErrors[keyof groupPortraitReviewGroupPortraitErrors];
+
+export type groupPortraitReviewGroupPortraitResponses = {
+    /**
+     * Successful Response
+     */
+    200: GroupPortraitPublic;
+};
+
+export type groupPortraitReviewGroupPortraitResponse = groupPortraitReviewGroupPortraitResponses[keyof groupPortraitReviewGroupPortraitResponses];
+
+export type pillarTwoCalculatePillarTwoData = {
+    body: PillarTwoCalculationInput;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/pillar-two/calculate';
+};
+
+export type pillarTwoCalculatePillarTwoErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type pillarTwoCalculatePillarTwoError = pillarTwoCalculatePillarTwoErrors[keyof pillarTwoCalculatePillarTwoErrors];
+
+export type pillarTwoCalculatePillarTwoResponses = {
+    /**
+     * Successful Response
+     */
+    200: PillarTwoCalculationResult;
+};
+
+export type pillarTwoCalculatePillarTwoResponse = pillarTwoCalculatePillarTwoResponses[keyof pillarTwoCalculatePillarTwoResponses];
+
+export type pillarTwoCalculateFromPortraitData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/pillar-two/calculate-from-portrait';
+};
+
+export type pillarTwoCalculateFromPortraitErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type pillarTwoCalculateFromPortraitError = pillarTwoCalculateFromPortraitErrors[keyof pillarTwoCalculateFromPortraitErrors];
+
+export type pillarTwoCalculateFromPortraitResponses = {
+    /**
+     * Successful Response
+     */
+    200: PillarTwoCalculationResult;
+};
+
+export type pillarTwoCalculateFromPortraitResponse = pillarTwoCalculateFromPortraitResponses[keyof pillarTwoCalculateFromPortraitResponses];
+
+export type analysesListKnowledgeDocumentsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Kind
+         */
+        kind?: string | null;
+        /**
+         * Jurisdiction
+         */
+        jurisdiction?: string | null;
+        /**
+         * Q
+         */
+        q?: string | null;
+    };
+    url: '/api/v1/knowledge/documents';
+};
+
+export type analysesListKnowledgeDocumentsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type analysesListKnowledgeDocumentsError = analysesListKnowledgeDocumentsErrors[keyof analysesListKnowledgeDocumentsErrors];
+
+export type analysesListKnowledgeDocumentsResponses = {
+    /**
+     * Response Analyses-List Knowledge Documents
+     *
+     * Successful Response
+     */
+    200: Array<KnowledgeDocumentPublic>;
+};
+
+export type analysesListKnowledgeDocumentsResponse = analysesListKnowledgeDocumentsResponses[keyof analysesListKnowledgeDocumentsResponses];
+
+export type analysesListAnalysesData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/analyses';
+};
+
+export type analysesListAnalysesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type analysesListAnalysesError = analysesListAnalysesErrors[keyof analysesListAnalysesErrors];
+
+export type analysesListAnalysesResponses = {
+    /**
+     * Response Analyses-List Analyses
+     *
+     * Successful Response
+     */
+    200: Array<AnalysisPublic>;
+};
+
+export type analysesListAnalysesResponse = analysesListAnalysesResponses[keyof analysesListAnalysesResponses];
+
+export type analysesReadAnalysisData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Analysis Id
+         */
+        analysis_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/analyses/{analysis_id}';
+};
+
+export type analysesReadAnalysisErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type analysesReadAnalysisError = analysesReadAnalysisErrors[keyof analysesReadAnalysisErrors];
+
+export type analysesReadAnalysisResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnalysisPublic;
+};
+
+export type analysesReadAnalysisResponse = analysesReadAnalysisResponses[keyof analysesReadAnalysisResponses];
+
+export type analysesGenerateAnalysisData = {
+    body: GenerateAnalysisRequest;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Kind
+         */
+        kind: 'law' | 'case' | 'risk' | 'proposal';
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/analyses/{kind}/generate';
+};
+
+export type analysesGenerateAnalysisErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type analysesGenerateAnalysisError = analysesGenerateAnalysisErrors[keyof analysesGenerateAnalysisErrors];
+
+export type analysesGenerateAnalysisResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnalysisPublic;
+};
+
+export type analysesGenerateAnalysisResponse = analysesGenerateAnalysisResponses[keyof analysesGenerateAnalysisResponses];
+
+export type analysesConfirmAnalysisData = {
+    body?: never;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Analysis Id
+         */
+        analysis_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/analyses/{analysis_id}/confirm';
+};
+
+export type analysesConfirmAnalysisErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type analysesConfirmAnalysisError = analysesConfirmAnalysisErrors[keyof analysesConfirmAnalysisErrors];
+
+export type analysesConfirmAnalysisResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnalysisPublic;
+};
+
+export type analysesConfirmAnalysisResponse = analysesConfirmAnalysisResponses[keyof analysesConfirmAnalysisResponses];
+
+export type analysesReviewAnalysisData = {
+    body: AnalysisReviewUpdate;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+        /**
+         * Analysis Id
+         */
+        analysis_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/analyses/{analysis_id}/review';
+};
+
+export type analysesReviewAnalysisErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type analysesReviewAnalysisError = analysesReviewAnalysisErrors[keyof analysesReviewAnalysisErrors];
+
+export type analysesReviewAnalysisResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnalysisPublic;
+};
+
+export type analysesReviewAnalysisResponse = analysesReviewAnalysisResponses[keyof analysesReviewAnalysisResponses];
+
+export type analysesCreateScenarioData = {
+    body: ScenarioRequest;
+    path: {
+        /**
+         * Workspace Id
+         */
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/scenarios';
+};
+
+export type analysesCreateScenarioErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type analysesCreateScenarioError = analysesCreateScenarioErrors[keyof analysesCreateScenarioErrors];
+
+export type analysesCreateScenarioResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnalysisPublic;
+};
+
+export type analysesCreateScenarioResponse = analysesCreateScenarioResponses[keyof analysesCreateScenarioResponses];
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;

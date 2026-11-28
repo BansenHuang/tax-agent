@@ -1,5 +1,6 @@
 .vscode/*
 !.vscode/extensions.json
+.DS_Store
 node_modules/
 backend/app/frontend/
 /test-results/
@@ -7,3 +8,10 @@ backend/app/frontend/
 /blob-report/
 /playwright/.cache/
 .env
+/docs/
+/PROJECT_AUDIT.md
+/output/
+/knowledge/**/*.pdf
+/knowledge/**/*.zip
+data/*
+!data/.gitkeep

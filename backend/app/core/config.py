@@ -1,4 +1,5 @@
 import warnings
+from pathlib import Path
 from typing import Literal, Self
 
 from pydantic import (
@@ -29,6 +30,10 @@ class Settings(BaseSettings):
     PROJECT_NAME: str
     SENTRY_DSN: HttpUrl | None = None
     DATABASE_URL: PostgresDsn
+    DATA_DIR: Path = Path(__file__).resolve().parents[3] / "data"
+    DEEPSEEK_API_KEY: str | None = None
+    DASHSCOPE_API_KEY: str | None = None
+    DASHSCOPE_BASE_URL: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 
     @field_validator("DATABASE_URL", mode="before")
     @classmethod

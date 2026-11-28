@@ -1,0 +1,48 @@
+Pillar Two 演示案例：星河集团（完全虚构）
+案例版本：v1
+测试财年：2026 年（1 月 1 日至 12 月 31 日）
+金额单位：百万欧元（EUR million）
+
+一、集团结构
+星河控股有限公司（Star River Holdings，A 国）是最终母公司。
+星河制造有限公司（Star River Manufacturing，B 国）由星河控股 100% 持有。
+星河服务有限公司（Star River Services，B 国）由星河控股 100% 持有。
+三家公司均纳入集团合并财务报表；本案例假设没有排除实体或常设机构。
+A 国、B 国均为虚构司法管辖区，不代表任何真实国家的立法状态。
+
+二、集团合并收入
+2022 年：700
+2023 年：800
+2024 年：820
+2025 年：900
+以上均为 12 个月财年合并财务报表收入。
+
+三、2026 年已完成规则调整后的计算输入
+以下 GloBE Income 和 Adjusted Covered Taxes 均假设已经按相关规则算好，
+不是财务报表原始利润或实际缴纳税款。本案例只演示后续辖区汇总计算。
+
+实体                         所在地    GloBE Income    Adjusted Covered Taxes
+星河控股有限公司               A 国       200             40
+星河制造有限公司               B 国       100              8
+星河服务有限公司               B 国        50              7
+
+2026 年 B 国的 Substance-based Income Exclusion 已计算为 20。
+为演示基础公式，本案例假设 Additional Current Top-up Tax = 0、
+Domestic Top-up Tax = 0，并暂不考虑安全港、少数股权、亏损、递延税及其他特殊规则。
+
+四、期望的简化计算结果（用于人工核对，不是系统现有输出）
+2023—2025 年有 3 个年度合并收入达到或超过 750，因此满足本案例的收入门槛。
+A 国：ETR = 40 / 200 = 20%；此案例没有 A 国补足税。
+B 国：Net GloBE Income = 100 + 50 = 150；Adjusted Covered Taxes = 8 + 7 = 15。
+B 国：ETR = 15 / 150 = 10%；Top-up Tax Percentage = 15% - 10% = 5%。
+B 国：Excess Profit = 150 - 20 = 130；简化 Jurisdictional Top-up Tax = 5% × 130 = 6.5。
+
+五、可选敏感性分析
+仅将星河服务有限公司的 Adjusted Covered Taxes 从 7 改为 10，其他输入不变：
+B 国 Adjusted Covered Taxes = 18，ETR = 18 / 150 = 12%。
+B 国 Top-up Tax Percentage = 3%；简化 Jurisdictional Top-up Tax = 3% × 130 = 3.9。
+与基准情景相比减少 2.6。本调整仅用于验证数值重算，不代表真实税务筹划方案。
+
+规则依据：OECD GloBE Model Rules (2021)，Article 1.1、5.1、5.2。
+本案例全部实体和数字均为虚构。6.5 和 3.9 是在上列假设下的演示计算值，
+不是任何国家的实际应纳税额，也不判定 IIR、UTPR 或 QDMTT 的纳税主体。

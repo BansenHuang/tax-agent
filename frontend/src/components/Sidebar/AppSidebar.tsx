@@ -8,6 +8,7 @@ import {
   SidebarFooter,
   SidebarHeader,
 } from "@/components/ui/sidebar"
+import { WorkspaceSidebar } from "@/components/Workspaces/WorkspaceSidebar"
 import useAuth from "@/hooks/useAuth"
 import { type Item, Main } from "./Main"
 import { User } from "./User"
@@ -31,6 +32,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <Main items={items} />
+        <WorkspaceSidebar />
       </SidebarContent>
       <SidebarFooter>
         <SidebarAppearance />

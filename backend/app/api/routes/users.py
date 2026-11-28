@@ -24,6 +24,7 @@ from app.models import (
     UserUpdate,
     UserUpdateMe,
 )
+from app.services import workspace as workspace_service
 from app.utils import generate_new_account_email, send_email
 
 router = APIRouter(prefix="/users", tags=["users"])
@@ -138,8 +139,14 @@ def delete_user_me(session: SessionDep, current_user: CurrentUser) -> Any:
         raise HTTPException(
             status_code=403, detail="Super users are not allowed to delete themselves"
         )
+    workspace_ids = workspace_service.list_workspace_ids(
+        session=session, owner_id=current_user.id
+    )
     session.delete(current_user)
     session.commit()
+    workspace_service.cleanup_user_files(
+        owner_id=current_user.id, workspace_ids=workspace_ids
+    )
     return Message(message="User deleted successfully")
 
 
@@ -225,8 +232,12 @@ def delete_user(
         raise HTTPException(
             status_code=403, detail="Super users are not allowed to delete themselves"
         )
+    workspace_ids = workspace_service.list_workspace_ids(
+        session=session, owner_id=user_id
+    )
     statement = delete(Item).where(col(Item.owner_id) == user_id)
     session.exec(statement)
     session.delete(user)
     session.commit()
+    workspace_service.cleanup_user_files(owner_id=user_id, workspace_ids=workspace_ids)
     return Message(message="User deleted successfully")
