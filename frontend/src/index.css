@@ -125,7 +125,7 @@
 
 /* Executive consulting visual system. Default theme is light; existing
    component tokens and accessibility states remain intact. */
-:root {
+:root:not(.dark) {
   --radius: 0.375rem;
   --background: #fafaf7;
   --foreground: #202a27;
@@ -192,3 +192,16 @@ body { font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sys
   .consult-metric-strip > div { padding: 12px 8px; }
   .consult-section-head h2 { font-size: 18px; }
 }
+
+.consult-graph { background: var(--card); }
+.consult-graph-node rect { fill: var(--secondary); stroke: var(--border); }
+.consult-graph-node text { fill: var(--foreground); }
+.consult-graph-root rect { fill: var(--primary); stroke: var(--primary); }
+.consult-graph-root text { fill: var(--primary-foreground); }
+.consult-graph-residence { opacity: .85; }
+.consult-graph-edge { stroke: var(--primary); opacity: .7; }
+.consult-graph-arrow { fill: var(--primary); }
+.consult-graph-label { fill: var(--muted-foreground); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.consult-executive-summary { border-left: 3px solid var(--primary); background: var(--secondary); line-height: 1.8; }
+.consult-evidence-panel { background: var(--muted); border-left: 1px solid var(--border); }
+.consult-option-recommended td, .consult-option-recommended th { background: var(--accent); }

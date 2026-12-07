@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { AxiosError } from "axios"
-import { useState } from "react"
+import { useId, useState } from "react"
 
 import {
   GroupPortraitService,
@@ -369,100 +369,102 @@ function Graph({
   relations: Relation[]
   showSources?: boolean
 }) {
-  const positions = new Map(
-    entities.map((entity, index) => [
-      entity.key,
-      { x: index % 2 === 0 ? 170 : 610, y: 75 + Math.floor(index / 2) * 135 },
-    ]),
+  const markerId = useId()
+  const isOwnership = title === "集团架构图"
+  const keys = new Set(entities.map((entity) => entity.key))
+  const validEdges = relations.filter(
+    (edge) => keys.has(edge.source) && keys.has(edge.target) && edge.source !== edge.target,
   )
-  const height = Math.max(155, Math.ceil(entities.length / 2) * 135 + 25)
+  // Build ownership layers only where the confirmed relationships permit it.
+  // Cycles fall back to a neutral layout, rather than inventing a hierarchy.
+  const depths = new Map<string, number>()
+  if (isOwnership) {
+    const remaining = new Set(keys)
+    for (let pass = 0; pass < entities.length && remaining.size; pass++) {
+      let advanced = false
+      for (const key of remaining) {
+        const parents = validEdges.filter((edge) => edge.target === key)
+        if (parents.every((edge) => depths.has(edge.source))) {
+          depths.set(key, parents.length ? Math.max(...parents.map((edge) => depths.get(edge.source) ?? 0)) + 1 : 0)
+          remaining.delete(key)
+          advanced = true
+        }
+      }
+      if (!advanced) break
+    }
+  }
+  const layered = isOwnership && depths.size === entities.length
+  const layers = new Map<number, Entity[]>()
+  if (layered) {
+    for (const entity of entities) {
+      const depth = depths.get(entity.key) ?? 0
+      layers.set(depth, [...(layers.get(depth) ?? []), entity])
+    }
+  }
+  const maxColumns = layered ? Math.max(1, ...Array.from(layers.values(), (items) => items.length)) : Math.min(2, Math.max(1, entities.length))
+  const width = Math.max(700, maxColumns * 270 + 60)
+  const rows = layered ? Math.max(1, layers.size) : Math.ceil(entities.length / 2)
+  const height = Math.max(180, rows * 125 + 30)
+  const positions = new Map<string, { x: number; y: number }>()
+  if (layered) {
+    for (const [depth, items] of layers) {
+      items.forEach((entity, index) => positions.set(entity.key, {
+        x: width / 2 + (index - (items.length - 1) / 2) * 270,
+        y: 75 + depth * 125,
+      }))
+    }
+  } else {
+    entities.forEach((entity, index) => positions.set(entity.key, {
+      x: maxColumns === 1 ? width / 2 : width * (index % 2 === 0 ? 0.25 : 0.75),
+      y: 75 + Math.floor(index / 2) * 125,
+    }))
+  }
+  function boundary(point: { x: number; y: number }, toward: { x: number; y: number }) {
+    const dx = toward.x - point.x
+    const dy = toward.y - point.y
+    const ratio = Math.min(dx === 0 ? Infinity : 116 / Math.abs(dx), dy === 0 ? Infinity : 34 / Math.abs(dy))
+    return Number.isFinite(ratio) ? { x: point.x + dx * ratio, y: point.y + dy * ratio } : point
+  }
+
   return (
-    <div className="space-y-2">
-      <h4 className="font-medium">{title}</h4>
-      <div className="overflow-x-auto rounded-lg border bg-muted/20">
-        <svg width="800" height={height} role="img" aria-label={title}>
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="font-semibold">{title}</h4>
+        <span className="text-xs text-muted-foreground">{entities.length} 个主体 · {relations.length} 条关系</span>
+      </div>
+      <div className="consult-graph overflow-x-auto rounded-lg border">
+        <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={title} className="mx-auto h-auto max-w-none">
           <defs>
-            <marker
-              id="portrait-arrow"
-              markerWidth="10"
-              markerHeight="8"
-              refX="9"
-              refY="4"
-              orient="auto"
-            >
-              <path d="M 0 0 L 10 4 L 0 8 z" fill="currentColor" />
+            <marker id={markerId} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0 0 L8 4 L0 8z" className="consult-graph-arrow" />
             </marker>
           </defs>
-          {relations.map((relation, index) => {
+          {validEdges.map((relation, index) => {
             const from = positions.get(relation.source)
             const to = positions.get(relation.target)
             if (!from || !to) return null
-            const label =
-              relation.percentage != null
-                ? `${relation.percentage}%`
-                : relation.amount
-                  ? `${relation.amount} ${relation.currency ?? ""}`
-                  : (relation.description ?? "")
+            const a = boundary(from, to)
+            const b = boundary(to, from)
+            const label = relation.percentage != null ? `${relation.percentage}%` : relation.amount ? `${relation.amount} ${relation.currency ?? ""}` : (relation.description ?? "")
+            const mid = (a.y + b.y) / 2
+            const path = layered && b.y > a.y ? `M ${a.x} ${a.y} V ${mid} H ${b.x} V ${b.y}` : `M ${a.x} ${a.y} L ${b.x} ${b.y}`
             return (
               <g key={`${relation.source}-${relation.target}-${index}`}>
-                <line
-                  x1={from.x}
-                  y1={from.y}
-                  x2={to.x}
-                  y2={to.y}
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  markerEnd="url(#portrait-arrow)"
-                />
-                {label && (
-                  <text
-                    x={(from.x + to.x) / 2}
-                    y={(from.y + to.y) / 2 - 7}
-                    textAnchor="middle"
-                    fontSize="11"
-                    fill="currentColor"
-                  >
-                    {label.slice(0, 35)}
-                  </text>
-                )}
+                <path d={path} fill="none" className="consult-graph-edge" strokeWidth="1.5" markerEnd={`url(#${markerId})`} />
+                {label && <text x={(a.x + b.x) / 2 + (Math.abs(a.x - b.x) < 1 ? 10 : 0)} y={mid - 7} textAnchor={Math.abs(a.x - b.x) < 1 ? "start" : "middle"} fontSize="11" className="consult-graph-label"><title>{label}</title>{label.slice(0, 35)}</text>}
               </g>
             )
           })}
           {entities.map((entity) => {
-            const point = positions.get(entity.key)!
+            const point = positions.get(entity.key)
+            if (!point) return null
+            const root = layered && depths.get(entity.key) === 0
             return (
-              <g key={entity.key}>
-                <rect
-                  x={point.x - 105}
-                  y={point.y - 31}
-                  width="210"
-                  height="62"
-                  rx="8"
-                  fill="var(--background)"
-                  stroke="currentColor"
-                />
-                <text
-                  x={point.x}
-                  y={point.y - 5}
-                  textAnchor="middle"
-                  fontSize="13"
-                  fill="currentColor"
-                >
-                  {entity.name.slice(0, 22)}
-                </text>
-                <text
-                  x={point.x}
-                  y={point.y + 16}
-                  textAnchor="middle"
-                  fontSize="11"
-                  fill="currentColor"
-                >
-                  {(
-                    entity.tax_residence ??
-                    entity.country ??
-                    "地点待确认"
-                  ).slice(0, 28)}
-                </text>
+              <g key={entity.key} className={root ? "consult-graph-node consult-graph-root" : "consult-graph-node"}>
+                <title>{entity.name} · 税收居民地：{entity.tax_residence ?? "待确认"}</title>
+                <rect x={point.x - 116} y={point.y - 34} width="232" height="68" rx="5" />
+                <text x={point.x} y={point.y - 5} textAnchor="middle" fontSize="13" fontWeight="600">{entity.name.length > 30 ? entity.name.slice(0, 29) + "…" : entity.name}</text>
+                <text x={point.x} y={point.y + 16} textAnchor="middle" fontSize="11" className="consult-graph-residence">{entity.tax_residence ? `居民地：${entity.tax_residence}` : "税收居民地：待确认"}</text>
               </g>
             )
           })}

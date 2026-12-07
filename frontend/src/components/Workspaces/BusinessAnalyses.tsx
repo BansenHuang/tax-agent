@@ -386,7 +386,8 @@ function AnalysisResult({
           </Button>
         </div>
       )}
-      <div className="space-y-2 rounded border bg-background p-3">
+      <div className="consult-executive-summary space-y-2 p-5">
+        <p className="consult-kicker">Executive summary</p>
         <h3 className="font-semibold">核心结论</h3>
         <p>
           {content.summary ??
@@ -436,7 +437,7 @@ function AnalysisResult({
           </div>
         ) : null}
         {content.findings?.length ? (
-          <div className="grid gap-2 md:grid-cols-2">
+          <div className="consult-evidence-list divide-y border-y">
             {content.findings.map((finding, index) => {
               const firstSource = finding.sources?.[0]
               const document = documents.find(
@@ -445,8 +446,10 @@ function AnalysisResult({
               return (
                 <div
                   key={`${finding.title}-${index}`}
-                  className="rounded border bg-background p-3"
+                  className="grid gap-4 py-5 lg:grid-cols-[1.25fr_1fr]"
                 >
+                  <div className="min-w-0">
+                  <p className="consult-kicker mb-2">Finding {String(index + 1).padStart(2, "0")}</p>
                   <strong>{finding.title}</strong>
                   {result.kind === "risk" && finding.risk_level && (
                     <span className="ml-2 rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-900">
@@ -466,12 +469,17 @@ function AnalysisResult({
                       法条税率：{percent(finding.rate)}（适用条件见专业明细）
                     </p>
                   )}
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    依据：
-                    {document?.title ??
-                      (firstSource ? "当前集团资料或已确认事实" : "来源待核验")}
-                    {firstSource?.page ? ` · 第 ${firstSource.page} 页` : ""}
-                  </p>
+                  </div>
+                  <aside className="consult-evidence-panel min-w-0 space-y-2 p-4 text-sm">
+                    <p className="consult-kicker">Evidence / 证据来源</p>
+                    <p className="font-medium">
+                      {document?.title ??
+                        (firstSource ? "当前集团资料或已确认事实" : "来源待核验")}
+                      {firstSource?.page ? ` · 第 ${firstSource.page} 页` : ""}
+                    </p>
+                    {firstSource?.quote && <blockquote className="border-l-2 border-primary pl-3 text-xs leading-6 text-muted-foreground break-words">{firstSource.quote}</blockquote>}
+                    {document?.source_url && <a href={document.source_url} target="_blank" rel="noreferrer" className="consult-text-link">查看来源 ↗</a>}
+                  </aside>
                 </div>
               )
             })}
@@ -498,7 +506,7 @@ function AnalysisResult({
               </thead>
               <tbody>
                 {content.options.map((option) => (
-                  <tr key={option.name} className="border-b align-top">
+                  <tr key={option.name} className={`border-b align-top ${content.recommended_option === option.name ? "consult-option-recommended" : ""}`}>
                     <th className="p-2">{option.name}</th>
                     <td className="p-2">
                       {option.actions.join("；") || "待核验"}
