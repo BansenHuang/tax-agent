@@ -224,12 +224,13 @@ export function WorkspaceAssistant({
 
   return (
     <section
-      className="space-y-5 rounded-lg border bg-muted/20 p-5"
+      className="consult-analysis space-y-6 rounded-lg border bg-card p-5 md:p-7"
       aria-label="Workspace 分析引导"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold">Workspace 助手</h2>
+          <p className="consult-kicker">Analysis / Workflow</p>
+          <h2 className="mt-2 text-xl font-semibold">Workspace 助手</h2>
           <p className="text-sm text-muted-foreground">
             当前步骤：{stepLabels[value?.step ?? "input"]}
           </p>
@@ -259,7 +260,7 @@ export function WorkspaceAssistant({
         ) : null}
       </div>
       <ol
-        className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4 xl:grid-cols-7"
+        className="consult-steps grid grid-cols-2 gap-2 text-xs sm:grid-cols-4 xl:grid-cols-7"
         aria-label="整体分析流程"
       >
         {progressSteps.map((step, index) => (
@@ -303,7 +304,7 @@ export function WorkspaceAssistant({
             </p>
           )}
           {viewingCurrent && (
-            <div className="grid gap-3 text-sm md:grid-cols-2">
+            <div className="consult-review-grid grid gap-x-6 gap-y-4 text-sm md:grid-cols-2">
               <div className="rounded border bg-background p-3">
                 <h3 className="font-semibold">已识别什么</h3>
                 <p className="mt-1">{recognized}</p>

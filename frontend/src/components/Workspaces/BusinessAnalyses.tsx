@@ -898,7 +898,7 @@ export function BusinessAnalyses({
   }
 
   return (
-    <section className="space-y-6 rounded-lg border p-5">
+    <section className="consult-findings space-y-6 rounded-lg border bg-card p-5">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-semibold">
           {focusKind ? labels[focusKind] : "税法、判例与风险方案"}

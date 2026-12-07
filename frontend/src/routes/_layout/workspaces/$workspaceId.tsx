@@ -8,6 +8,7 @@ import { readFlowState } from "@/components/Workspaces/workspaceFlowApi"
 import {
   isWorkspaceModule,
   moduleForStep,
+  workspaceModules,
   type WorkspaceModule,
 } from "@/components/Workspaces/workspaceNavigation"
 
@@ -51,12 +52,19 @@ function WorkspacePage() {
   if (isError) return <p role="alert">无法打开此 Workspace。</p>
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Workspace: {data.name}</h1>
-        {data.description && (
-          <p className="text-muted-foreground">{data.description}</p>
-        )}
+    <div className="consult-workspace space-y-7">
+      <div className="border-b pb-6">
+        <p className="consult-kicker">Engagement / Workspace</p>
+        <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="consult-display break-words">{data.name}</h1>
+            {data.description && <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">{data.description}</p>}
+          </div>
+          <div className="border-l-2 border-primary pl-4 text-sm">
+            <p className="consult-kicker">当前阶段</p>
+            <p className="mt-1 font-semibold">{flow.isError ? "状态读取失败" : flow.isPending ? "读取中" : workspaceModules.find((item) => item.key === moduleForStep(flow.data?.step))?.label}</p>
+          </div>
+        </div>
       </div>
       <WorkspaceAssistant
         workspaceId={workspaceId}

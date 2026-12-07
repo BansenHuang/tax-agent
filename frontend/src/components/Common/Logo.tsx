@@ -1,11 +1,5 @@
 import { Link } from "@tanstack/react-router"
-
-import { useTheme } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import icon from "/assets/images/fastapi-icon.svg"
-import iconLight from "/assets/images/fastapi-icon-light.svg"
-import logo from "/assets/images/fastapi-logo.svg"
-import logoLight from "/assets/images/fastapi-logo-light.svg"
 
 interface LogoProps {
   variant?: "full" | "icon" | "responsive"
@@ -13,48 +7,14 @@ interface LogoProps {
   asLink?: boolean
 }
 
-export function Logo({
-  variant = "full",
-  className,
-  asLink = true,
-}: LogoProps) {
-  const { resolvedTheme } = useTheme()
-  const isDark = resolvedTheme === "dark"
-
-  const fullLogo = isDark ? logoLight : logo
-  const iconLogo = isDark ? iconLight : icon
-
-  const content =
-    variant === "responsive" ? (
-      <>
-        <img
-          src={fullLogo}
-          alt="FastAPI"
-          className={cn(
-            "h-6 w-auto group-data-[collapsible=icon]:hidden",
-            className,
-          )}
-        />
-        <img
-          src={iconLogo}
-          alt="FastAPI"
-          className={cn(
-            "size-5 hidden group-data-[collapsible=icon]:block",
-            className,
-          )}
-        />
-      </>
-    ) : (
-      <img
-        src={variant === "full" ? fullLogo : iconLogo}
-        alt="FastAPI"
-        className={cn(variant === "full" ? "h-6 w-auto" : "size-5", className)}
-      />
-    )
-
-  if (!asLink) {
-    return content
-  }
-
-  return <Link to="/">{content}</Link>
+export function Logo({ variant = "full", className, asLink = true }: LogoProps) {
+  const content = (
+    <span className={cn("inline-flex items-center gap-2.5 whitespace-nowrap", className)}>
+      <svg aria-hidden="true" viewBox="0 0 32 32" className="size-7 shrink-0 text-primary">
+        <path fill="currentColor" d="M4 25 15 5h6L10 25Zm10 0L25 5h3L17 25Z" />
+      </svg>
+      {variant !== "icon" && <span className={cn("text-xl font-bold tracking-tight", variant === "responsive" && "group-data-[collapsible=icon]:hidden")}>Tax Agent</span>}
+    </span>
+  )
+  return asLink ? <Link to="/" aria-label="Tax Agent 首页">{content}</Link> : content
 }

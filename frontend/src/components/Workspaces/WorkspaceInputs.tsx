@@ -125,8 +125,8 @@ export function WorkspaceInputs({ workspaceId }: { workspaceId: string }) {
   }
 
   return (
-    <section className="space-y-6">
-      <h2 className="text-xl font-semibold">输入资料</h2>
+    <section className="consult-materials space-y-6">
+      <div><p className="consult-kicker">Source materials / 01</p><h2 className="mt-2 text-xl font-semibold">输入资料</h2></div>
       <form onSubmit={saveText} className="space-y-3">
         <label htmlFor="workspace-text" className="text-sm font-medium">
           文字输入

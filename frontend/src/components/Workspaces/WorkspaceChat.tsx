@@ -191,7 +191,7 @@ export function WorkspaceChat({
   }
 
   return (
-    <section className="space-y-3 rounded-lg border p-4">
+    <section className="consult-chat space-y-3 rounded-lg border bg-card p-5 md:p-6">
       <h2 className="text-xl font-semibold">与助手对话</h2>
       <p className="text-sm text-muted-foreground">
         可输入“继续分析”，也可补充或纠正事实、追问结果。事实修改会先显示预览，确认后才生效。
